@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>WARCOMMAND - GTA Style</title>
+  <style>
+    body {
+      background-color: black;
+      color: lime;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .login-box {
+      background-color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      background-color: red;
+      color: white;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>سایت توسط WARCOMMAND تولید شده</h1>
+  <div class="login-box" id="login">
+    <p>ورود به کشور خود</p>
+    <input type="text" id="username" placeholder="نام کاربری">
+    <input type="password" id="password" placeholder="رمز عبور">
+    <button onclick="login()">ورود</button>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h2>🇮🇷 کشور: ایران</h2>
+    <p>🪙 منابع: 1200 طلا | ⚒️ 800 آهن | 🛢️ 500 نفت</p>
+    <button onclick="logout()">خروج</button>
+    <br><br>
+    <button>ارتقا</button>
+    <button>تجارت</button>
+    <button>نیرو و ادوات</button>
+    <button>لشکرکشی</button>
+    <button>بورس</button>
+    <br><br>
+    <h3>🏗️ ارتقا ساختمان‌ها</h3>
+    <ul style="list-style: none;">
+      <li>پادگان - سطح 2 - هزینه: 300 طلا</li>
+      <li>دیوار دفاعی - سطح 1 - هزینه: 200 آهن</li>
+      <li>مرکز فرماندهی - سطح 3 - هزینه: 500 نفت</li>
+    </ul>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "ایران" && pass === "iran190") {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+      } else {
+        alert("نام کاربری یا رمز اشتباه است!");
+      }
+    }
+    function logout() {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("login").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
